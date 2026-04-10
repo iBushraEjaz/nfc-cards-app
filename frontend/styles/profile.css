@@ -1,0 +1,268 @@
+/* ── Profile Landing Page ────────────────────────────────────
+   Scoped styles for /staff/[slug] only.
+   Mobile-first — designed for NFC tap on a phone screen.
+──────────────────────────────────────────────────────────── */
+
+.profile-page {
+  min-height: 100vh;
+  background: var(--clr-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+/* ── Header — company branding ───────────────────────────── */
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
+  width: 100%;
+  max-width: 420px;
+}
+
+.company-logo {
+  height: 44px;
+  width: auto;
+  object-fit: contain;
+}
+
+.company-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--clr-muted);
+}
+
+/* ── Card ────────────────────────────────────────────────── */
+.profile-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+/* ── Photo banner ────────────────────────────────────────── */
+.photo-banner {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0;
+}
+
+.photo-banner::after {
+  content: "";
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 60px;
+  background: linear-gradient(to top, var(--clr-surface), transparent);
+}
+
+.profile-photo {
+  position: absolute;
+  bottom: -44px;
+  border-radius: 50%;
+  border: 4px solid var(--clr-surface);
+  object-fit: cover;
+  z-index: 1;
+}
+
+.profile-photo-placeholder {
+  position: absolute;
+  bottom: -44px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 4px solid var(--clr-surface);
+  background: var(--clr-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  z-index: 1;
+}
+
+/* ── Identity block ──────────────────────────────────────── */
+.profile-identity {
+  padding: 3.5rem 1.75rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.profile-name {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--clr-text);
+  line-height: 1.2;
+}
+
+.profile-title {
+  font-size: 0.95rem;
+  color: var(--clr-primary);
+  font-weight: 500;
+}
+
+.profile-dept {
+  font-size: 0.82rem;
+  color: var(--clr-muted);
+}
+
+/* ── Divider ─────────────────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--clr-border);
+  margin: 0 1.75rem;
+}
+
+/* ── Contact actions ─────────────────────────────────────── */
+.contact-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.5rem 1.75rem;
+}
+
+.contact-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius);
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background var(--transition), transform var(--transition);
+  text-decoration: none;
+  color: var(--clr-text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--clr-border);
+}
+
+.contact-btn:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: var(--clr-primary);
+  transform: translateY(-1px);
+}
+
+.contact-btn:active { transform: translateY(0); }
+
+.contact-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.contact-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.contact-label span:first-child {
+  font-size: 0.72rem;
+  color: var(--clr-muted);
+  font-weight: 400;
+}
+
+/* ── VCard save button ───────────────────────────────────── */
+.vcard-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.95rem;
+  border-radius: var(--radius);
+  background: var(--clr-primary);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background var(--transition), transform var(--transition);
+  margin-top: 0.25rem;
+}
+
+.vcard-btn:hover  { background: var(--clr-primary-h); transform: translateY(-1px); }
+.vcard-btn:active { transform: translateY(0); }
+
+/* ── Social links ────────────────────────────────────────── */
+.social-section {
+  padding: 1.25rem 1.75rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.social-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-muted);
+}
+
+.social-links {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--clr-border);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--clr-muted);
+  text-decoration: none;
+  transition: all var(--transition);
+}
+
+.social-link:hover {
+  color: var(--clr-text);
+  border-color: var(--clr-primary);
+  background: rgba(59, 130, 246, 0.08);
+}
+
+/* ── Footer ──────────────────────────────────────────────── */
+.profile-footer {
+  margin-top: 2rem;
+  font-size: 0.72rem;
+  color: var(--clr-muted);
+  opacity: 0.5;
+  text-align: center;
+}
+
+/* ── 404 / Inactive state ────────────────────────────────── */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 0.75rem;
+  text-align: center;
+  padding: 2rem;
+}
+
+.not-found h1 { font-size: 1.2rem; font-weight: 600; }
+.not-found p  { color: var(--clr-muted); font-size: 0.9rem; }
